@@ -74,4 +74,4 @@ NetGuard is a prototype developed for educational and hackathon purposes. It use
 - Deployment as a web-based security monitoring platform.
 
 ## Team Project
-Developed as a student hackathon project.
+Developed for CodeVerse 2.0 Hackathon by Team Phoenix.
