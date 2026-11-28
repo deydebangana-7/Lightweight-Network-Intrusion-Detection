@@ -73,5 +73,10 @@ NetGuard is a prototype developed for educational and hackathon purposes. It use
 - Real-time notifications and automated response mechanisms.
 - Deployment as a web-based security monitoring platform.
 
+## Prototype Status
+**Status:** Prototype developed; testing and deployment pending.
+**Deployment URL:** Not available yet.
+**Note:** NetGuard is an educational prototype, not a live network monitoring system.
+
 ## Team Project
 Developed for CodeVerse 2.0 Hackathon by Team Phoenix.
