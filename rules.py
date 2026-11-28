@@ -1,22 +1,13 @@
-import joblib
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import classification_report, confusion_matrix
-from common import load_raw, encode
-
-train = load_raw("data/KDDTrain+.txt")
-test = load_raw("data/KDDTest+.txt")
-
-X_train = encode(train)
-cols = list(X_train.columns)
-X_test = encode(test, cols)
-
-model = RandomForestClassifier(n_estimators=100, max_depth=20,
-                               class_weight="balanced", n_jobs=-1, random_state=42)
-model.fit(X_train, train["category"])
-
-pred = model.predict(X_test)
-print(classification_report(test["category"], pred, zero_division=0))
-print(confusion_matrix(test["category"], pred))
-
-joblib.dump({"model": model, "cols": cols}, "model.joblib", compress=3)
-print("saved model.joblib")
+def apply_rules(row):
+    """Return a list of (attack_type, severity, reason) for known patterns."""
+    hits = []
+    if row["num_failed_logins"] >= 3:
+        hits.append(("Brute-force login", "High",
+                     f"{int(row['num_failed_logins'])} failed logins in one connection"))
+    if row["count"] >= 300 and row["serror_rate"] > 0.8:
+        hits.append(("Traffic flood (DoS)", "High",
+                     f"{int(row['count'])} connections to one host in 2s, {row['serror_rate']:.0%} SYN errors"))
+    if row["diff_srv_rate"] > 0.5 and row["count"] >= 10:
+        hits.append(("Port scan", "Medium",
+                     f"{row['diff_srv_rate']:.0%} of connections hit different services"))
+    return hits
